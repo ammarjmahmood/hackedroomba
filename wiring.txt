@@ -1,0 +1,83 @@
+WIRING REFERENCE GUIDE
+======================
+
+ESP32 WIRING
+------------
+
+L298N Motor Controller:
+  ENA  → GPIO 13
+  IN1  → GPIO 12
+  IN2  → GPIO 14
+  IN3  → GPIO 26
+  IN4  → GPIO 25
+  ENB  → GPIO 27
+  GND  → ESP32 GND + Battery GND
+  VS   → Battery Positive (7.4V - 11.1V)
+
+HC-SR04 Ultrasonic Sensor:
+  VCC  → ESP32 5V
+  TRIG → GPIO 32
+  ECHO → GPIO 33
+  GND  → ESP32 GND
+
+Power:
+  ESP32 USB-C → Power Bank (5V)
+  Battery → L298N VS terminal
+
+Motors:
+  Motor Left  → OUT1 & OUT2
+  Motor Right → OUT3 & OUT4
+
+
+RASPBERRY PI WIRING
+-------------------
+
+L298N Motor Controller:
+  ENA  → GPIO 13 (Pin 33)
+  IN1  → GPIO 19 (Pin 35)
+  IN2  → GPIO 26 (Pin 37)
+  IN3  → GPIO 20 (Pin 38)
+  IN4  → GPIO 21 (Pin 40)
+  ENB  → GPIO 12 (Pin 32)
+  GND  → Raspi GND + Battery GND
+  VS   → Battery Positive (7.4V - 11.1V)
+
+HC-SR04 Ultrasonic Sensor:
+  VCC  → Raspi 5V (Pin 2 or 4)
+  TRIG → GPIO 23 (Pin 16)
+  ECHO → GPIO 24 (Pin 18)
+  GND  → Raspi GND
+
+Camera:
+  USB Webcam → Any USB Port
+
+Power:
+  Raspi → USB-C Power Supply
+  Battery → L298N VS terminal
+
+Motors:
+  Motor Left  → OUT1 & OUT2
+  Motor Right → OUT3 & OUT4
+
+
+IMPORTANT NOTES
+---------------
+
+1. ALWAYS connect common ground between:
+   - Controller (ESP32/Raspi)
+   - L298N
+   - Battery
+
+2. Remove ENA and ENB jumpers from L298N
+
+3. Power sequence:
+   - Power controller first
+   - Wait 5 seconds for boot
+   - Then connect battery to L298N
+
+4. Battery recommendations:
+   - 2S LiPo (7.4V) - Good
+   - 3S LiPo (11.1V) - Better
+   - 4S LiPo (14.8V) - Remove 5V regulator jumper!
+
+5. Never exceed 12V on L298N if 5V regulator jumper is installed
